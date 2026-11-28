@@ -1,0 +1,677 @@
+
+
+コンテンツへ
+Gmail でのスクリーン リーダーの使用
+1 / 591
+テキスト
+受信トレイ
+
+こり <rj007jp@gmail.com>
+23:04 (0 分前)
+To 自分
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ことわざ英語ドリル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@700;900&display=swap">
+<style>
+/* layout: ruled-notebook page; proverb set large in mincho on top, four meaning buttons below, one tap to answer, one tap for next */
+:root {
+  --bg: #F1EFEA;
+  --rule: #E3E0D8;
+  --surface: #FFFFFF;
+  --ink: #1D2229;
+  --muted: #646B73;
+  --line: #D6D2C8;
+  --accent: #1F4F9C;
+  --accent-ink: #FFFFFF;
+  --good: #1B7F52;
+  --good-bg: #E2F3EA;
+  --bad: #B83A2E;
+  --bad-bg: #FAE6E3;
+  --press: #E8E5DC;
+  --font-ui: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  --font-disp: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171C; --rule: #1B2027; --surface: #1C2128; --ink: #E8EBEF; --muted: #99A1AB; --line: #2E353E;
+    --accent: #78A8F0; --accent-ink: #0D1624; --good: #4CC38A; --good-bg: #17342A; --bad: #F08577; --bad-bg: #3A1F1C;
+    --press: #272E37; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171C; --rule: #1B2027; --surface: #1C2128; --ink: #E8EBEF; --muted: #99A1AB; --line: #2E353E;
+  --accent: #78A8F0; --accent-ink: #0D1624; --good: #4CC38A; --good-bg: #17342A; --bad: #F08577; --bad-bg: #3A1F1C;
+  --press: #272E37; color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  padding-block: 14px 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 32px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; }
+.screen { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+h1, h2 { margin: 0; line-height: 1.3; text-wrap: balance; }
+h1 { font-family: var(--font-disp); font-size: 2.1rem; font-weight: 900; letter-spacing: 0.04em; }
+h2 { font-size: 1.02rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--muted); font-weight: 500; }
+.note { font-size: 0.86rem; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.btn-main { width: 100%; min-height: 56px; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.08em; }
+.btn-main:active { filter: brightness(0.92); }
+.btn-sub { width: 100%; min-height: 52px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-weight: 500; }
+.btn-sub:active { background: var(--press); }
+.link-btn { border: 0; background: none; padding: 6px 4px; min-height: 36px; color: var(--muted); font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+
+/* start */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; border-right: 1px solid var(--line); background: transparent; min-height: 48px; font-weight: 500; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+summary { padding: 14px; min-height: 48px; cursor: pointer; font-weight: 500; }
+.list { list-style: none; margin: 0; padding: 0 14px 6px; max-height: 360px; overflow-y: auto; }
+.list li { padding: 10px 0; border-top: 1px solid var(--line); }
+.list .lp { font-family: var(--font-disp); font-weight: 700; font-size: 1.05rem; }
+.list .lm { font-size: 0.88rem; color: var(--muted); }
+
+/* quiz */
+.hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.count { font-size: 1.05rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.count b { color: var(--ink); font-weight: 700; font-size: 1.35rem; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s ease; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px 16px 20px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.card .yomi { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; }
+.card .prov { font-family: var(--font-disp); font-weight: 900; font-size: clamp(1.5rem, 7vw, 2rem); line-height: 1.35; text-wrap: balance; overflow-wrap: anywhere; }
+.ask { font-size: 0.85rem; color: var(--muted); }
+.choices { display: flex; flex-direction: column; gap: 10px; }
+.choice {
+  display: grid; grid-template-columns: 2.2em 1fr; align-items: center; gap: 4px; text-align: left;
+  min-height: 62px; padding: 10px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); line-height: 1.5;
+}
+.choice:active:not(:disabled) { background: var(--press); }
+.choice .no { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.choice .txt { min-width: 0; overflow-wrap: anywhere; }
+.choice:disabled { cursor: default; color: var(--ink); opacity: 1; }
+.choice.right { border-color: var(--good); background: var(--good-bg); }
+.choice.right .no { color: var(--good); }
+.choice.miss { border-color: var(--bad); background: var(--bad-bg); }
+.choice.miss .no { color: var(--bad); }
+.verdict { min-height: 1.6em; font-weight: 700; }
+.verdict.ok { color: var(--good); }
+.verdict.ng { color: var(--bad); }
+.nextbar { display: flex; flex-direction: column; gap: 6px; }
+
+.card .prov.en { font-family: var(--font-ui); font-weight: 700; font-size: clamp(1.2rem, 5.6vw, 1.65rem); letter-spacing: 0.02em; line-height: 1.6; }
+.choices.letters { display: grid; grid-template-columns: repeat(2, 1fr); }
+.choices.letters .choice { grid-template-columns: 1.5em 1fr; font-size: 1.6rem; font-weight: 700; min-height: 68px; }
+.choices.letters .choice .no { font-size: 1rem; }
+
+/* result */
+.score { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 16px; display: flex; flex-direction: column; gap: 4px; }
+.score .big { font-family: var(--font-disp); font-weight: 900; font-size: 3.4rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.score .big small { font-family: var(--font-ui); font-size: 1.1rem; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; margin: 10px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.facts dt { font-size: 0.78rem; color: var(--muted); }
+.facts dd { margin: 0; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wrong { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.wrong li { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.wrong li:last-child { border-bottom: 0; }
+.wrong .wp { font-family: var(--font-disp); font-weight: 900; font-size: 1.1rem; }
+.wrong .wm { color: var(--good); font-size: 0.92rem; }
+.wrong .wx { color: var(--bad); font-size: 0.8rem; }
+section.block { display: flex; flex-direction: column; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+[hidden] { display: none !important; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <main class="screen" id="start">
+    <div>
+      <p class="eyebrow">適性検査 練習</p>
+      <h1>ことわざ・英語ドリル</h1>
+    </div>
+    <p>ことわざは、4つの意味から正しいものを選びます。英語は、並んだ単語を並べかえて意味の通る文にしたとき、指定された番号の単語の最初の文字を選びます。日付は、「9月29日の3週間前の4日後は」のように日数を数えて、答えの日付を選びます。選ぶとすぐに正解が分かります。時間制限はありません。</p>
+    <div class="field">
+      <h2>出題</h2>
+      <div class="seg" id="seg2" role="group" aria-label="出題">
+        <button type="button" data-k="ko" aria-pressed="false">ことわざ</button>
+        <button type="button" data-k="en" aria-pressed="false">英語</button>
+        <button type="button" data-k="dt" aria-pressed="false">日付</button>
+        <button type="button" data-k="both" aria-pressed="true">すべて</button>
+      </div>
+    </div>
+    <div class="field">
+      <h2>問題数</h2>
+      <div class="seg" id="seg" role="group" aria-label="問題数">
+        <button type="button" data-n="10" aria-pressed="false">10問</button>
+        <button type="button" data-n="20" aria-pressed="true">20問</button>
+        <button type="button" data-n="0" aria-pressed="false" id="allBtn">全部</button>
+      </div>
+    </div>
+    <p class="note" id="record" hidden></p>
+    <div class="stack">
+      <button class="btn-main" id="startBtn" type="button">開始する</button>
+      <button class="btn-sub" id="reviewBtn" type="button" hidden>まちがえたものだけ解く</button>
+    </div>
+    <details>
+      <summary id="listSum">ことわざ一覧を見る</summary>
+      <ul class="list" id="list"></ul>
+    </details>
+  </main>
+
+  <main class="screen" id="quiz" hidden>
+    <div class="hud">
+      <div class="count"><b id="cur">1</b> / <span id="tot">20</span></div>
+      <button class="link-btn" id="quitBtn" type="button">やめる</button>
+    </div>
+    <div class="bar" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="100" id="barOuter"><i id="barIn"></i></div>
+    <div class="card">
+      <div class="yomi" id="yomi"></div>
+      <div class="prov" id="prov"></div>
+    </div>
+    <p class="ask" id="ask">正しい意味はどれ?</p>
+    <div class="choices" id="choices"></div>
+    <div class="nextbar">
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <button class="btn-main" id="nextBtn" type="button" hidden>次へ</button>
+    </div>
+  </main>
+
+  <main class="screen" id="result" hidden>
+    <div>
+      <p class="eyebrow" id="resHead">結果</p>
+      <h1>ことわざ・英語ドリル</h1>
+    </div>
+    <div class="score">
+      <div class="big"><span id="rCorrect">0</span><small id="rOf">/ 20 正解</small></div>
+      <p id="rVerdict" class="note"></p>
+      <dl class="facts">
+        <div><dt>正答率</dt><dd id="rRate">-</dd></div>
+        <div><dt>かかった時間</dt><dd id="rTime">-</dd></div>
+      </dl>
+    </div>
+    <section class="block">
+      <h2>まちがえた問題</h2>
+      <p class="note" id="rWrongNote"></p>
+      <ul class="wrong" id="rWrong"></ul>
+    </section>
+    <div class="stack">
+      <button class="btn-main" id="againBtn" type="button">新しい問題でもう一度</button>
+      <button class="btn-sub" id="reviewBtn2" type="button" hidden>まちがえたものだけ解く</button>
+      <button class="btn-sub" id="homeBtn" type="button">最初の画面に戻る</button>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  //DATA-START
+  // [ことわざ, よみ, 意味, 似た意味のグループ(選択肢が紛らわしくならないよう除外用), よくある誤解(選択肢に必ず入れる)]
+  var RAW = [
+    ["急がば回れ","いそがばまわれ","急ぐときは危険な近道より、遠回りでも安全な道を行くほうが結局は早い","B"],
+    ["急いては事を仕損じる","せいてはことをしそんじる","慌ててやると、かえって失敗する","B"],
+    ["石の上にも三年","いしのうえにもさんねん","つらくても辛抱強く続ければ、いつかは成果が出る","C"],
+    ["七転び八起き","ななころびやおき","何度失敗しても、くじけずに立ち上がる","C"],
+    ["失敗は成功のもと","しっぱいはせいこうのもと","失敗しても原因を考えて改めれば、次の成功につながる","C"],
+    ["塵も積もれば山となる","ちりもつもればやまとなる","小さなものでも、積み重なれば大きなものになる","C"],
+    ["千里の道も一歩から","せんりのみちもいっぽから","どんな大きなことも、まず身近な一歩から始まる","C"],
+    ["猿も木から落ちる","さるもきからおちる","その道の名人でも、時には失敗することがある","A"],
+    ["河童の川流れ","かっぱのかわながれ","得意なことでも、油断すると失敗することがある","A"],
+    ["弘法にも筆の誤り","こうぼうにもふでのあやまり","どんな名人でも、時には書き損じることがある","A"],
+    ["覆水盆に返らず","ふくすいぼんにかえらず","一度してしまったことは、取り返しがつかない","G"],
+    ["後の祭り","あとのまつり","時機を逃して、今さら手を打っても間に合わない","G"],
+    ["灯台下暗し","とうだいもとくらし","身近なことは、かえって気づきにくい"],
+    ["論より証拠","ろんよりしょうこ","あれこれ議論するより、証拠を示すほうが物事がはっきりする","H"],
+    ["百聞は一見に如かず","ひゃくぶんはいっけんにしかず","何度も人から聞くより、一度自分の目で見るほうが確かだ","H"],
+    ["花より団子","はなよりだんご","見た目の風流より、実利のあるものを選ぶ"],
+    ["良薬は口に苦し","りょうやくはくちににがし","ためになる忠告は、聞くのがつらいものだ"],
+    ["二兎を追う者は一兎をも得ず","にとをおうものはいっとをもえず","同時に二つのことを狙うと、どちらも失敗する"],
+    ["犬も歩けば棒に当たる","いぬもあるけばぼうにあたる","何かを始めると、思いがけない幸運や災難に出会う"],
+    ["案ずるより産むが易し","あんずるよりうむがやすし","心配するより、実際にやってみると意外と簡単だ","P"],
+    ["習うより慣れよ","ならうよりなれよ","教わるより、実際に何度も経験するほうが身につく","P"],
+    ["立つ鳥跡を濁さず","たつとりあとをにごさず","去るときは、後始末をきれいにしていくべきだ"],
+    ["腐っても鯛","くさってもたい","本当に価値のあるものは、傷んでも値打ちを失わない"],
+    ["蛙の子は蛙","かえるのこはかえる","子は親に似る。凡人の子は、やはり凡人になる"],
+    ["三人寄れば文殊の知恵","さんにんよればもんじゅのちえ","凡人でも三人集まって相談すれば、よい知恵が出る"],
+    ["船頭多くして船山に登る","せんどうおおくしてふねやまにのぼる","指図する人が多すぎて、物事がうまく進まない"],
+    ["角を矯めて牛を殺す","つのをためてうしをころす","小さな欠点を直そうとして、全体をだめにしてしまう"],
+    ["魚心あれば水心","うおごころあればみずごころ","相手が好意を持てば、こちらも好意を持つ"],
+    ["噂をすれば影がさす","うわさをすればかげがさす","その人の噂をしていると、本人が現れる"],
+    ["縁の下の力持ち","えんのしたのちからもち","目立たないところで、人のために努力する人"],
+    ["笑う門には福来る","わらうかどにはふくきたる","いつも明るく笑っている家には、自然と幸福が訪れる"],
+    ["備えあれば憂いなし","そなえあればうれいなし","日ごろから準備をしておけば、いざというとき心配がない","D"],
+    ["転ばぬ先の杖","ころばぬさきのつえ","失敗しないように、前もって用心しておく","D"],
+    ["親しき仲にも礼儀あり","したしきなかにもれいぎあり","親しい間柄でも、守るべきけじめがある"],
+    ["目の上のたんこぶ","めのうえのたんこぶ","自分より上にいて、目障りで邪魔な人"],
+    ["馬の耳に念仏","うまのみみにねんぶつ","いくら意見しても、まったく効き目がない"],
+    ["猫に小判","ねこにこばん","価値のあるものを与えても、本人にはその値打ちが分からない"],
+    ["絵に描いた餅","えにかいたもち","実際には役に立たないもの。実現の見込みのない計画"],
+    ["棚からぼた餅","たなからぼたもち","思いがけない幸運が舞い込む"],
+    ["鬼に金棒","おににかなぼう","ただでさえ強いものが、さらに強さを加える"],
+    ["泣きっ面に蜂","なきっつらにはち","不運や不幸が重なる"],
+    ["月とすっぽん","つきとすっぽん","二つのものの違いが大きすぎて、比べものにならない"],
+    ["郷に入っては郷に従え","ごうにいってはごうにしたがえ","新しい土地では、その土地の習慣に従うのがよい"],
+    ["情けは人のためならず","なさけはひとのためならず","人に親切にすれば、巡り巡って自分によい報いがある","","人に情けをかけることは、その人のためにならない"],
+    ["出る杭は打たれる","でるくいはうたれる","抜きんでた者は、人から憎まれ妨げられる"],
+    ["能ある鷹は爪を隠す","のうあるたかはつめをかくす","本当に力のある人は、それをむやみに見せない"],
+    ["長いものには巻かれろ","ながいものにはまかれろ","力のある者には、逆らわず従うほうが得だ","R"],
+    ["寄らば大樹の陰","よらばたいじゅのかげ","頼るなら、力のある者のほうがよい","R"],
+    ["雨降って地固まる","あめふってじかたまる","もめごとのあとは、かえって前よりよい関係になる"],
+    ["好きこそ物の上手なれ","すきこそもののじょうずなれ","好きなことは熱心にやるので、上達が早い"],
+    ["水を得た魚","みずをえたさかな","自分に合った場所で、生き生きと活躍する"],
+    ["蛇の道は蛇","じゃのみちはへび","同類の者のことは、その仲間がよく知っている","J"],
+    ["類は友を呼ぶ","るいはともをよぶ","気の合う者や似た者は、自然と集まる","J"],
+    ["同じ穴のむじな","おなじあなのむじな","一見無関係でも、実は同類・仲間である","J"],
+    ["武士は食わねど高楊枝","ぶしはくわねどたかようじ","貧しくても、誇りを保って平気なふりをする"],
+    ["酒は百薬の長","さけはひゃくやくのちょう","適度な酒は、どんな薬よりも体によい"],
+    ["老いては子に従え","おいてはこにしたがえ","年をとったら、子に任せて従うのがよい"],
+    ["年寄りの冷や水","としよりのひやみず","年に似合わない無理をする"],
+    ["亀の甲より年の功","かめのこうよりとしのこう","年長者の長年の経験は、尊い価値がある"],
+    ["負けるが勝ち","まけるがかち","争わずに相手に勝ちを譲るほうが、結局は得をする"],
+    ["柳の下にいつもどじょうはいない","やなぎのしたにいつもどじょうはいない","一度うまくいっても、同じ方法でまた成功するとは限らない"],
+    ["一寸の虫にも五分の魂","いっすんのむしにもごぶのたましい","小さく弱い者にも、それなりの意地がある"],
+    ["寝る子は育つ","ねるこはそだつ","よく眠る子どもは、健康に育つ"],
+    ["鶴の一声","つるのひとこえ","権力のある人の一言で、議論が決まる"],
+    ["朱に交われば赤くなる","しゅにまじわればあかくなる","人は付き合う相手によって、よくも悪くも感化される"],
+    ["虎穴に入らずんば虎子を得ず","こけつにいらずんばこじをえず","危険を冒さなければ、大きな成果は得られない"],
+    ["玉に瑕","たまにきず","ほとんど完璧なのに、わずかな欠点がある"],
+    ["焼け石に水","やけいしにみず","努力や援助が少なすぎて、効果がない"],
+    ["隣の芝生は青い","となりのしばふはあおい","他人のものは、自分のものより良く見える"],
+    ["口は災いのもと","くちはわざわいのもと","不用意な発言が、災難を招く","M"],
+    ["言わぬが花","いわぬがはな","はっきり言わないほうが、味わいがあってよい","M"],
+    ["沈黙は金","ちんもくはきん","黙っているほうが、雄弁よりも価値がある","M"],
+    ["時は金なり","ときはかねなり","時間は貴重だから、無駄にしてはならない"],
+    ["住めば都","すめばみやこ","どんな所でも、慣れれば住みやすく感じる"],
+    ["地獄の沙汰も金次第","じごくのさたもかねしだい","世の中は、金の力で何でも解決できる"],
+    ["二度あることは三度ある","にどあることはさんどある","同じことは、繰り返し起こりやすい"],
+    ["三度目の正直","さんどめのしょうじき","三度目には、望んだ通りの結果になる"],
+    ["溺れる者は藁をも掴む","おぼれるものはわらをもつかむ","困ったときには、頼りにならないものにもすがる"],
+    ["背に腹は代えられない","せにはらはかえられない","大事なことのためには、他のことは犠牲にするしかない"],
+    ["鳶が鷹を生む","とびがたかをうむ","平凡な親から、優れた子が生まれる","Q"],
+    ["青は藍より出でて藍より青し","あおはあいよりいでてあいよりあおし","弟子が、教えた師匠よりも優れる","Q"],
+    ["盗人にも三分の理","ぬすっとにもさんぶのり","どんなことにも、こじつければ理屈はつく"],
+    ["瓢箪から駒","ひょうたんからこま","冗談で言ったことが、現実になる"],
+    ["蓼食う虫も好き好き","たでくうむしもすきずき","人の好みはさまざまである"],
+    ["初心忘るべからず","しょしんわするべからず","物事に慣れても、始めた頃の謙虚な気持ちを忘れてはいけない"],
+    ["人の振り見て我が振り直せ","ひとのふりみてわがふりなおせ","他人の行いを見て、自分の行いを反省し改める"],
+    ["勝って兜の緒を締めよ","かってかぶとのおをしめよ","成功しても、気を緩めず用心する"],
+    ["壁に耳あり障子に目あり","かべにみみありしょうじにめあり","秘密は、どこから漏れるか分からない"],
+    ["木を見て森を見ず","きをみてもりをみず","細部にとらわれて、全体が見えなくなる"],
+    ["鉄は熱いうちに打て","てつはあついうちにうて","人は、若く純粋なうちに鍛えるのがよい"],
+    ["立て板に水","たていたにみず","よどみなく、すらすらと話す"],
+    ["目は口ほどに物を言う","めはくちほどにものをいう","目つきは、言葉と同じくらい気持ちを伝える"],
+    ["腹八分目に医者いらず","はらはちぶんめにいしゃいらず","食べすぎず控えめにしておけば、健康でいられる"],
+    ["蒔かぬ種は生えぬ","まかぬたねははえぬ","何もしなければ、よい結果は得られない"],
+    ["果報は寝て待て","かほうはねてまて","幸運は、焦らず待っていれば訪れる"],
+    ["渡る世間に鬼はなし","わたるせけんにおにはなし","世の中には、冷たい人ばかりでなく親切な人もいる"],
+    ["袖振り合うも多生の縁","そでふりあうもたしょうのえん","ちょっとした出会いも、前世からの深い縁による"],
+    ["栴檀は双葉より芳し","せんだんはふたばよりかんばし","大成する人は、幼い頃から優れている"],
+    ["去る者は日々に疎し","さるものはひびにうとし","親しかった人も、離れると次第に縁が薄れる"],
+    ["三つ子の魂百まで","みつごのたましいひゃくまで","幼い頃の性格は、年をとっても変わらない"],
+    ["紺屋の白袴","こうやのしろばかま","他人のために忙しく、自分のことには手が回らない","F"],
+    ["医者の不養生","いしゃのふようじょう","立派なことを言う人が、自分では実行しない","F"],
+    ["柳に雪折れなし","やなぎにゆきおれなし","柔軟なものは、堅いものよりかえって困難に耐える"]
+  ];
+  //DATA-END
+  var DATA = RAW.map(function (r) { return { k: "ko", id: r[0], p: r[0], r: r[1], m: r[2], g: r[3] || "", t: r[4] || "" }; });
+
+  //EN-START
+  // 並べかえて意味が通る文は1通りに決まるものだけを入れる(be動詞や助動詞が主語の前に出て疑問文になれるものは除く)
+  var EN = [
+    "where did you buy that bag", "how many pens do you have", "what do you want to eat", "when will the meeting start",
+    "why are you so tired", "which bus goes to the station", "what a beautiful flower", "what time does the train leave",
+    "how long does it take", "where does your uncle live", "which color do you like", "how much does this cost",
+    "what happened to your bike", "who broke the window",
+    "my brother plays the guitar", "she has a beautiful voice", "i want to be a doctor", "i like this red car",
+    "i have a big dog", "my mother makes delicious cakes", "he gave me a present", "she made her son a cake",
+    "this song makes me happy", "i want something cold to drink", "he asked me to open the door", "she looks very happy",
+    "let me introduce myself", "please open the window", "please open your textbook", "do not touch the wall",
+    "my father reads the newspaper", "i bought a new bag", "my sister likes strawberry ice cream", "the teacher gave us homework",
+    "they built a tall tower", "i met a famous singer", "he wants a new phone", "she sings a beautiful song",
+    "the boy broke the window", "we need more time", "my uncle owns a large farm", "the children love this park",
+    "i found my lost key", "she wrote him a long letter", "the chef cooked a delicious meal", "i want to visit a foreign country",
+    "he decided to buy a car", "she likes to read comic books", "they learned how to swim", "i forgot to bring my umbrella",
+    "my friend showed me his new camera", "it started to rain"
+  ];
+  //EN-END
+  var ENDATA = EN.map(function (s) { return { k: "en", id: "en:" + s, s: s, w: s.split(" ") }; });
+
+  //DT-START
+  // 日付の計算。問題は毎回ランダムに作る。2月28日と3月1日をまたぐ問題は、うるう年で答えが変わるので作らない。
+  var DAY = 86400000;
+  function dstr(t) { var d = new Date(t); return (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日"; }
+  function applyStep(t, st, flip) { return t + (flip ? -st.s : st.s) * st.n * (st.u === "w" ? 7 : 1) * DAY; }
+  function dtPath(it, flipAt) {
+    var p = [it.base], t = it.base;
+    it.steps.forEach(function (st, i) { t = applyStep(t, st, i === flipAt); p.push(t); });
+    return p;
+  }
+  function mkDt(base, steps) {
+    var d = new Date(base);
+    var id = "dt:" + (d.getUTCMonth() + 1) + "-" + d.getUTCDate() + "|" + steps.map(function (s) { return s.n + s.u + (s.s < 0 ? "-" : "+"); }).join("|");
+    return { k: "dt", id: id, base: base, steps: steps };
+  }
+  function parseDt(id) {
+    var parts = id.slice(3).split("|"), md = parts[0].split("-"), steps = [];
+    for (var i = 1; i < parts.length; i++) {
+      var m = /^(\d+)([wd])([+-])$/.exec(parts[i]);
+      if (!m) return null;
+      steps.push({ n: parseInt(m[1], 10), u: m[2], s: m[3] === "-" ? -1 : 1 });
+    }
+    if (!steps.length) return null;
+    return mkDt(Date.UTC(2026, parseInt(md[0], 10) - 1, parseInt(md[1], 10)), steps);
+  }
+  function dtText(it) {
+    var s = dstr(it.base);
+    it.steps.forEach(function (st) { s += "の" + st.n + (st.u === "w" ? "週間" : "日") + (st.s < 0 ? "前" : "後"); });
+    return s + "は?";
+  }
+  function dtOk(it) {
+    var p = dtPath(it, -1), lo = Math.min.apply(null, p), hi = Math.max.apply(null, p);
+    if (p[p.length - 1] === it.base) return false;
+    for (var t = lo; t < hi; t += DAY) { var d = new Date(t); if (d.getUTCMonth() === 1 && d.getUTCDate() === 28) return false; }
+    return true;
+  }
+  function genDt() {
+    for (var tries = 0; tries < 500; tries++) {
+      var base = Date.UTC(2026, 0, 1) + Math.floor(Math.random() * 365) * DAY;
+      var ns = Math.random() < 0.2 ? 1 : 2, steps = [];
+      for (var i = 0; i < ns; i++) {
+        var u = Math.random() < 0.5 ? "w" : "d";
+        var n = u === "w" ? 1 + Math.floor(Math.random() * 4) : 2 + Math.floor(Math.random() * 19);
+        steps.push({ n: n, u: u, s: Math.random() < 0.5 ? -1 : 1 });
+      }
+      var it = mkDt(base, steps);
+      if (dtOk(it)) return it;
+    }
+    return mkDt(Date.UTC(2026, 8, 29), [{ n: 3, u: "w", s: -1 }, { n: 4, u: "d", s: 1 }]);
+  }
+  function genDtPool(n) {
+    var out = [], seen = {};
+    while (out.length < n) { var it = genDt(); if (!seen[it.id]) { seen[it.id] = 1; out.push(it); } }
+    return out;
+  }
+  function makeDt(item) {
+    var path = dtPath(item, -1), ans = path[path.length - 1], right = dstr(ans);
+    var cands = [], i;
+    for (i = 0; i < item.steps.length; i++) { var fp = dtPath(item, i); cands.push(dstr(fp[fp.length - 1])); }
+    [1, -1, 2, -2, 7, -7].forEach(function (k) { cands.push(dstr(ans + k * DAY)); });
+    var uniq = [];
+    cands.forEach(function (c) { if (c !== right && uniq.indexOf(c) < 0) uniq.push(c); });
+    var flips = uniq.slice(0, item.steps.length), rest = shuffle(uniq.slice(item.steps.length));
+    var pick = shuffle(flips).slice(0, 2).concat(rest).slice(0, 3);
+    var choices = [{ t: right, ok: true }].concat(pick.map(function (t) { return { t: t, ok: false }; }));
+    return { item: item, kind: "dt", text: dtText(item), right: right, route: path.map(dstr).join(" → "), choices: shuffle(choices) };
+  }
+  //DT-END
+
+  function $(id) { return document.getElementById(id); }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  var screens = { start: $("start"), quiz: $("quiz"), result: $("result") };
+  function show(name) { for (var k in screens) screens[k].hidden = (k !== name); window.scrollTo(0, 0); }
+
+  var store = {
+    get: function () { try { return JSON.parse(localStorage.getItem("kotowaza-v1")) || {}; } catch (e) { return {}; } },
+    set: function (v) { try { localStorage.setItem("kotowaza-v1", JSON.stringify(v)); } catch (e) {} }
+  };
+
+  //Q-START
+  function makeEn(item) {
+    var n = item.w.length, r = Math.random();
+    var pos = r < 0.5 ? 3 : (r < 0.75 ? 2 : 4);
+    if (pos > n - 1) pos = 3;
+    var words = item.w.slice(), tries = 0;
+    do { shuffle(words); tries++; } while (words.join(" ") === item.s && tries < 20);
+    var right = item.w[pos - 1].charAt(0).toUpperCase(), letters = [], i;
+    for (i = 0; i < item.w.length; i++) {
+      var L = item.w[i].charAt(0).toUpperCase();
+      if (L !== right && letters.indexOf(L) < 0) letters.push(L);
+    }
+    shuffle(letters);
+    var spare = shuffle("ABCDEFGHIJLMNOPRSTUW".split(""));
+    for (i = 0; letters.length < 3 && i < spare.length; i++) {
+      if (spare[i] !== right && letters.indexOf(spare[i]) < 0) letters.push(spare[i]);
+    }
+    var choices = [{ t: right, ok: true }].concat(letters.slice(0, 3).map(function (t) { return { t: t, ok: false }; }));
+    return { item: item, kind: "en", words: words, pos: pos, right: right, choices: shuffle(choices) };
+  }
+  function makeQ(item) {
+    if (item.k === "en") return makeEn(item);
+    if (item.k === "dt") return makeDt(item);
+    var pool = DATA.filter(function (d) { return d !== item && d.m !== item.m && !(item.g && d.g === item.g); });
+    shuffle(pool);
+    var wrongs = [];
+    if (item.t) wrongs.push(item.t);
+    for (var i = 0; wrongs.length < 3 && i < pool.length; i++) wrongs.push(pool[i].m);
+    var choices = [{ t: item.m, ok: true }].concat(wrongs.map(function (t) { return { t: t, ok: false }; }));
+    return { item: item, kind: "ko", choices: shuffle(choices) };
+  }
+  //Q-END
+
+  var kind = "both", count = 20, review = false, qs = [], rec = [], idx = 0, answered = false, startAt = 0;
+
+  function renderStart() {
+    var s = store.get(), w = (s.wrong || []).length, el = $("record");
+    ["reviewBtn", "reviewBtn2"].forEach(function (id) {
+      var b = $(id); b.hidden = w === 0; b.textContent = "まちがえたものだけ解く(" + w + "個)";
+    });
+    if (s.last) { el.hidden = false; el.textContent = "前回 " + s.last.score + " / " + s.last.n + "(" + s.last.date + ")"; } else { el.hidden = true; }
+  }
+
+  function poolOf(k) {
+    if (k === "ko") return DATA.slice();
+    if (k === "en") return ENDATA.slice();
+    if (k === "dt") return genDtPool(40);
+    return DATA.concat(ENDATA, genDtPool(30));
+  }
+  function updateAll() {
+    var n = kind === "ko" ? DATA.length : kind === "en" ? ENDATA.length : kind === "dt" ? 40 : DATA.length + ENDATA.length + 30;
+    $("allBtn").textContent = "全部(" + n + ")";
+  }
+
+  function buildList() {
+    updateAll();
+    $("listSum").textContent = "ことわざ一覧を見る(" + DATA.length + "個)";
+    var ul = $("list");
+    DATA.forEach(function (d) {
+      var li = document.createElement("li"), a = document.createElement("div"), b = document.createElement("div");
+      a.className = "lp"; a.textContent = d.p; b.className = "lm"; b.textContent = d.m;
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  function start(mode) {
+    review = mode === "review";
+    var w = store.get().wrong || [], pool;
+    if (review) {
+      pool = DATA.concat(ENDATA).filter(function (d) { return w.indexOf(d.id) >= 0; });
+      w.forEach(function (id) { if (id.indexOf("dt:") === 0) { var it = parseDt(id); if (it) pool.push(it); } });
+      if (!pool.length) review = false;
+    }
+    if (!review) pool = poolOf(kind);
+    shuffle(pool);
+    var n = review ? pool.length : (count > 0 ? Math.min(count, pool.length) : pool.length);
+    qs = pool.slice(0, n).map(makeQ);
+    rec = []; idx = 0;
+    $("tot").textContent = n;
+    startAt = performance.now();
+    show("quiz");
+    renderQ();
+  }
+
+  function renderQ() {
+    var q = qs[idx];
+    answered = false;
+    $("cur").textContent = idx + 1;
+    $("barIn").style.width = (idx / qs.length * 100) + "%";
+    $("barOuter").setAttribute("aria-valuenow", idx);
+    var en = q.kind === "en", dt = q.kind === "dt", plain = en || dt;
+    $("yomi").textContent = en ? "単語を並べかえて、意味の通る英文を作ります" : dt ? "日付の計算(同じ年のカレンダーで数えます)" : q.item.r;
+    $("prov").textContent = en ? q.words.join(" / ") : dt ? q.text : q.item.p;
+    $("prov").classList.toggle("en", plain);
+    $("ask").textContent = en ? "並べかえた文の " + q.pos + "番目の単語の、最初の文字はどれ?" : dt ? "答えの日付はどれ?" : "正しい意味はどれ?";
+    $("verdict").textContent = ""; $("verdict").className = "verdict";
+    $("nextBtn").hidden = true;
+    var box = $("choices"); box.innerHTML = "";
+    box.classList.toggle("letters", plain);
+    q.choices.forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "choice"; b.setAttribute("data-i", i);
+      var no = document.createElement("span"), tx = document.createElement("span");
+      no.className = "no"; no.textContent = (i + 1); tx.className = "txt"; tx.textContent = c.t;
+      b.appendChild(no); b.appendChild(tx); box.appendChild(b);
+    });
+  }
+
+  function choose(i) {
+    if (answered) return;
+    answered = true;
+    var q = qs[idx], btns = $("choices").children, ok = q.choices[i].ok;
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].disabled = true;
+      if (q.choices[k].ok) { btns[k].classList.add("right"); btns[k].firstChild.textContent = "○"; }
+    }
+    if (!ok) { btns[i].classList.add("miss"); btns[i].firstChild.textContent = "×"; }
+    rec[idx] = { item: q.item, ok: ok, picked: q.choices[i].t, q: q };
+    var v = $("verdict");
+    v.textContent = q.kind === "en"
+      ? (ok ? "正解。" : "不正解。") + " 並べかえた文: " + q.item.s
+      : q.kind === "dt"
+        ? (ok ? "正解。" : "不正解。") + " 計算: " + q.route
+        : (ok ? "正解" : "不正解。正しい意味は ○ のものです");
+    v.className = "verdict " + (ok ? "ok" : "ng");
+    var nb = $("nextBtn");
+    nb.textContent = idx + 1 >= qs.length ? "結果を見る" : "次へ";
+    nb.hidden = false;
+    try { nb.focus({ preventScroll: true }); } catch (e) {}
+    nb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function next() {
+    if (!answered) return;
+    idx++;
+    if (idx >= qs.length) { finish(false); return; }
+    renderQ();
+    window.scrollTo(0, 0);
+  }
+
+  function finish(quit) {
+    var elapsed = performance.now() - startAt, n = rec.length, correct = 0, wrong = [], i;
+    for (i = 0; i < n; i++) { if (rec[i].ok) correct++; else wrong.push(rec[i]); }
+    $("resHead").textContent = (review ? "復習 " : "") + (quit ? "途中で終了" : "解き終えました");
+    $("rCorrect").textContent = correct;
+    $("rOf").textContent = "/ " + n + " 正解";
+    $("rRate").textContent = n ? Math.round(correct / n * 100) + "%" : "-";
+    var sec = Math.round(elapsed / 1000);
+    $("rTime").textContent = Math.floor(sec / 60) + "分" + String(sec % 60).padStart(2, "0") + "秒";
+
+    var s0 = store.get(), today = new Date().toLocaleDateString("ja-JP", { month: "numeric", day: "numeric" });
+    var next = { last: s0.last, wrong: s0.wrong || [] };
+    if (!review && n > 0) next.last = { score: correct, n: n, date: today };
+    var okSet = {}, seen = {}, merged = [];
+    rec.forEach(function (r) { if (r.ok) okSet[r.item.id] = 1; });
+    next.wrong.forEach(function (p) { if (!okSet[p] && !seen[p]) { seen[p] = 1; merged.push(p); } });
+    wrong.forEach(function (w) { if (!seen[w.item.id]) { seen[w.item.id] = 1; merged.push(w.item.id); } });
+    next.wrong = merged;
+    if (n > 0) store.set(next);
+    renderStart();
+
+    var left = merged.length;
+    $("rVerdict").textContent = review
+      ? (left ? "まだ " + left + "個が残っています。" : "記録していた問題を、すべて解き直せました。")
+      : (left ? "まちがえた問題は " + left + "個 記録されています。" : "");
+
+    var ul = $("rWrong"); ul.innerHTML = "";
+    wrong.forEach(function (w) {
+      var li = document.createElement("li"), a = document.createElement("div"), b = document.createElement("div"), c = document.createElement("div");
+      if (w.item.k === "en") {
+        a.className = "wp"; a.textContent = w.item.s;
+        b.className = "wm"; b.textContent = "○ " + w.q.pos + "番目の単語の最初の文字は " + w.q.right;
+      } else if (w.item.k === "dt") {
+        a.className = "wp"; a.textContent = w.q.text;
+        b.className = "wm"; b.textContent = "○ " + w.q.right + "(" + w.q.route + ")";
+      } else {
+        a.className = "wp"; a.textContent = w.item.p + "(" + w.item.r + ")";
+        b.className = "wm"; b.textContent = "○ " + w.item.m;
+      }
+      c.className = "wx"; c.textContent = "× " + w.picked;
+      li.appendChild(a); li.appendChild(b); li.appendChild(c); ul.appendChild(li);
+    });
+    $("rWrongNote").textContent = wrong.length ? "緑が正しい意味、赤があなたの選んだ答えです。" : "すべて正解でした。";
+    ul.hidden = wrong.length === 0;
+    show("result");
+  }
+
+  $("seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-n]");
+    if (!b) return;
+    count = parseInt(b.getAttribute("data-n"), 10);
+    var all = $("seg").children;
+    for (var i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", all[i] === b ? "true" : "false");
+  });
+  $("seg2").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-k]");
+    if (!b) return;
+    kind = b.getAttribute("data-k");
+    var all = $("seg2").children;
+    for (var i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", all[i] === b ? "true" : "false");
+    updateAll();
+  });
+  $("startBtn").addEventListener("click", function () { start("normal"); });
+  $("againBtn").addEventListener("click", function () { start("normal"); });
+  $("reviewBtn").addEventListener("click", function () { start("review"); });
+  $("reviewBtn2").addEventListener("click", function () { start("review"); });
+  $("homeBtn").addEventListener("click", function () { show("start"); });
+  $("quitBtn").addEventListener("click", function () { if (rec.length) finish(true); else show("start"); });
+  $("nextBtn").addEventListener("click", next);
+  $("choices").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]");
+    if (b) choose(parseInt(b.getAttribute("data-i"), 10));
+  });
+  document.addEventListener("keydown", function (e) {
+    if ($("quiz").hidden) return;
+    if (/^[1-4]$/.test(e.key)) choose(parseInt(e.key, 10) - 1);
+    else if (e.key === "Enter" && answered) { e.preventDefault(); next(); }
+  });
+
+  buildList();
+  renderStart();
+})();
+</script>
+
+</body>
+</html>
+
+説明
